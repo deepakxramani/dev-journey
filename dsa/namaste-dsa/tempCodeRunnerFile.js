@@ -1,13 +1,7 @@
-function searchElement(array, target) {
-//   for (let i = 0; i < array.length; i++) {
-//     if (array[i] == target) {
-//       return i;
-//     }
+for (let i = 1; i <= n; i++) {
+//   let row = "";
+//   for (let j = 0; j < i; j++) {
+//     row = row + i;
 //   }
-//   return -1;
+//   console.log(row);
 // }
-
-// let arr = [4, 9, 0, 10, 7, 8];
-
-// console.log(searchElement(arr, 7));
-// console.log(searchElement(arr, 90));
