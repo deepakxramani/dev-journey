@@ -59,19 +59,19 @@
 
 //* 4. Write a function that returns the smallest number in an array.
 
-function findSmallest(arr) {
-  let MIN = Infinity; // or let MIN = arr[0]; // Initialize MIN with the first element of the array
-  for (let i = 0; i < arr.length; i++) {
-    if (arr[i] < MIN) {
-      MIN = arr[i];
-    }
-  }
-  return MIN;
-}
+// function findSmallest(arr) {
+//   let MIN = Infinity; // or let MIN = arr[0]; // Initialize MIN with the first element of the array
+//   for (let i = 0; i < arr.length; i++) {
+//     if (arr[i] < MIN) {
+//       MIN = arr[i];
+//     }
+//   }
+//   return MIN;
+// }
 
-let arr = [9, 7, 6, 3, 1, 19, -12, 23];
-let result = findSmallest(arr);
-console.log(result);
+// let arr = [9, 7, 6, 3, 1, 19, -12, 23];
+// let result = findSmallest(arr);
+// console.log(result);
 
 // - First iteration:  9 < Infinity → MIN = 9
 // - Second iteration: 7 < 9 → MIN = 7
@@ -91,3 +91,52 @@ console.log(result);
 
 //! My mistake: initialized MIN with 0, which fails for arrays with all positive numbers.
 //! It should be initialized with Infinity or the first element of the array.
+
+//^ -----------------------------------------------------------------------------------
+
+//* 5. Find the second largest number in an array.
+
+function secondLargest(arr) {
+  if (arr.length < 2) {
+    return "Array should have atleast 2 elements!";
+  }
+  let firstLargest = -Infinity;
+  let secondLargest = -Infinity;
+
+  for (let i = 0; i < arr.length; i++) {
+    if (arr[i] > firstLargest) {
+      secondLargest = firstLargest;
+      firstLargest = arr[i];
+    } else if (arr[i] > secondLargest && arr[i] != firstLargest) {
+      secondLargest = arr[i];
+    }
+  }
+  return secondLargest;
+}
+
+//! Edge Cases Handled
+
+//& Positive Numbers
+// let arr = [4, 9, 7, 2, 8, 10, 12, 6, 1];
+
+//& Negative Numbers
+// let arr = [-4, -9, -7, -2, -8, -10, -12, -6, -1];
+
+//& Duplicate Numbers
+let arr = [4, 9, 7, 2, 8, 10, 20, 20, 6, 1]; //! added ->> && arr[i] != firstLargest to else if()
+
+//& Less than 2 elements
+// let arr = [4];
+
+let result = secondLargest(arr);
+console.log(result);
+
+//! Notes:-
+
+//* Edge Cases - What if:
+
+//^ Array is empty
+//^ Array has nagative numbers
+//^ Array has duplicate numbers
+
+//^ -->> Always think and ask about the edge cases to the interviewer
